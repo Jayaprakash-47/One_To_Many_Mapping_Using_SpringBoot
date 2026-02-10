@@ -1,0 +1,1 @@
+CREATE DATABASE IF NOT EXISTS many_to_many_db;
