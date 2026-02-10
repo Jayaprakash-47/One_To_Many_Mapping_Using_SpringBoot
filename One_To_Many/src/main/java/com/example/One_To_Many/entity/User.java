@@ -26,4 +26,12 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Order> orders;
+
+    @PrePersist
+    @PreUpdate
+    private void setUserInOrders(){
+        if(orders != null){
+            orders.forEach(order -> order.setUser(this));
+        }
+    }
 }
